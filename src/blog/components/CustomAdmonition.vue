@@ -52,6 +52,7 @@ const innerMarkdown = computed(() => {
 
 <template>
   <InfoBar
+    class="blog-admonition-infobar"
     v-model:IsOpen="isOpen"
     :Severity="severity"
     :IsClosable="false">
@@ -67,6 +68,6 @@ const innerMarkdown = computed(() => {
   }
 
   .blog-admonition-content {
-    padding-top: 4px;
+    min-width: 0;
   }
 </style>

@@ -38,8 +38,15 @@ const checked = computed(() => props.node.checked === true)
 /* WinCheckBox 默认 min-height:32px / width:fit-content / gap:8px 会撑高列表行，
      行内场景按 20px 盒子压平；disabled 自带 pointer-events:none */
 .blog-task-checkbox :deep(.win-checkbox) {
+  --CheckBoxMinWidth: 0px;
+  --CheckBoxHeight: 0px;
+  min-width: 0;
   min-height: 0;
   width: auto;
   gap: 0;
+}
+
+.blog-task-checkbox :deep(.checkbox-content) {
+  display: none;
 }
 </style>

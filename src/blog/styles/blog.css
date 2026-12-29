@@ -90,6 +90,7 @@ body {
 }
 
 .blog-page-scroll .blog-page-root {
+  box-sizing: border-box;
   flex: 1;
   display: flex;
   flex-direction: column;
@@ -146,6 +147,16 @@ body {
   color: var(--fgColor-default, var(--color-fg-default, #f0f6fc)) !important;
 }
 
+.blog-markdown-body li:has(> .blog-task-checkbox),
+.blog-markdown-body li:has(> :not(ul):not(ol) .blog-task-checkbox) {
+  list-style: none !important;
+}
+
+.blog-markdown-body li:has(> .blog-task-checkbox)::marker,
+.blog-markdown-body li:has(> :not(ul):not(ol) .blog-task-checkbox)::marker {
+  content: "";
+}
+
 .blog-markdown-body img {
   max-width: 100%;
 }
@@ -187,38 +198,61 @@ body {
   color: var(--text-secondary, #9198a1);
 }
 
-/* ---- WinInfoBar 提示容器（blog-* admonition）----
-   内容统一放 content-area（slot），不传 Title/Message → 触发 no-banner-content，
-   使内容区与图标同行（row 1）；覆盖默认的居中/占位，保证与图标顶部对齐。 */
-.win-infobar.no-banner-content {
+/* ---- InfoBar 提示容器（blog-* admonition）----
+   winuionweb 新版已移除 .no-banner-content 类，改用专属类 .blog-admonition-infobar 定位。
+   内容统一放 slot（不传 Title/Message），隐藏空的 .win-infobar-panel 并补齐右侧留白与间距。 */
+.blog-markdown-body .blog-admonition-infobar {
+  margin: var(--ms-flow-codeblock-y, 16px) 0 !important;
   min-height: 0;
 }
 
-.win-infobar.no-banner-content .win-infobar-content-area {
-  align-self: start; /* 顶部对齐，与图标同行 */
-  padding: 12px 16px 12px 0; /* 顶部 12px 与图标 margin-top 对齐 */
+.blog-admonition-infobar .win-infobar-layout {
+  padding: 0 16px !important;
+}
+
+.blog-admonition-infobar .win-infobar-panel {
+  display: none !important;
+}
+
+.blog-admonition-infobar .win-infobar-standard-icon-area {
+  margin: 0 14px 0 0 !important;
+  align-self: start !important;
+}
+
+.blog-admonition-infobar .win-infobar-standard-icon-area .win-infobar-standard-icon {
+  line-height: 16px !important;
+}
+
+.blog-admonition-infobar .win-infobar-content-area {
+  align-self: start !important;
+  padding: 10px 0 !important;
   min-width: 0;
 }
 
-.win-infobar.no-banner-content .win-infobar-standard-icon-area {
-  margin: 12px 14px 12px 0;
-  align-self: start;
+.blog-admonition-infobar .blog-admonition-content {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
-/* 图标字形在 16px 行高内偏上（Segoe 图标字体基线问题），
-   增大行高把字形在行框内下压，与同行文本视觉对齐（实测 35px 正好）。
-   注意：WinInfoBar 给 span 内联了 line-height:16px，需 !important 覆盖。
-   blog.css 是全局 CSS，不能用 :deep()（Vue scoped 伪类，浏览器忽略），
-   直接写普通后代选择器。 */
-.win-infobar.no-banner-content
-  .win-infobar-standard-icon-area
-  .win-infobar-standard-icon {
-  line-height: 35px !important;
+.blog-admonition-infobar .blog-admonition-content .paragraph-node {
+  margin-top: 0.5em !important;
+  margin-bottom: 0.5em !important;
 }
 
-/* 隐藏空的 panel 占位（Title/Message 均为空时） */
-.win-infobar.no-banner-content .win-infobar-panel {
-  display: none;
+.blog-admonition-infobar .blog-admonition-content .paragraph-node:first-child {
+  margin-top: 0 !important;
+}
+
+.blog-admonition-infobar .blog-admonition-content .paragraph-node:last-child {
+  margin-bottom: 0 !important;
+}
+
+.blog-admonition-infobar .blog-admonition-content .markdown-renderer > .node-slot:first-child .paragraph-node {
+  margin-top: 0 !important;
+}
+
+.blog-admonition-infobar .blog-admonition-content .markdown-renderer > .node-slot:last-child .paragraph-node {
+  margin-bottom: 0 !important;
 }
 
 /* ---- 行内代码（`xx`）样式，对齐 GitHub prettylights dark ----

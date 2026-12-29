@@ -42,7 +42,7 @@ const isVideo = computed(() => (props.node.tag ?? '').toLowerCase() === 'video')
 </template>
 
 <style scoped>
-  .win-media-player {
+  .win-media-player-element {
     margin: var(--ms-flow-codeblock-y, 16px) 0;
   }
 

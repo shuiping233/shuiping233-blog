@@ -91,12 +91,6 @@ export default defineConfig({
     serveContentAssets(),
     copyContentAssets(),
   ],
-  resolve: {
-    alias: {
-      // WinUIonWeb 控件库（submodule）源码根，抹平 仓库根/WinUIonWeb/src 三层嵌套
-      winui: resolve(__dirname, 'winuionweb/WinUIonWeb/src'),
-    },
-  },
   server: {
     port: 5173,
     watch: {

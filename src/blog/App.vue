@@ -1,20 +1,20 @@
 <template>
-  <WinToolTipService />
+  <ToolTipService />
   <!-- 404 提示：访问不存在的路径时（服务器 SPA 兜底），弹框告知并引导回首页 -->
-  <WinContentDialog
+  <ContentDialog
     v-model:IsOpen="notFoundDialogOpen"
     Title="页面不存在"
     PrimaryButtonText="确定"
     DefaultButton="Primary"
     @PrimaryButtonClick="onNotFoundConfirm">
-    <WinTextBlock :Text="`找不到路径 ${notFoundPath} 的内容`" TextWrapping="WrapWholeWords" />
-  </WinContentDialog>
+    <TextBlock :Text="`找不到路径 ${notFoundPath} 的内容`" TextWrapping="WrapWholeWords" />
+  </ContentDialog>
   <div class="blog-app-content">
-    <WinNavigationView :SelectedItem="selectedItem" PaneDisplayMode="Auto" :MenuItems="menuItems"
+    <NavigationView :SelectedItem="selectedItem" PaneDisplayMode="Auto" :MenuItems="menuItems"
       :FooterMenuItems="footerMenuItems" :IsSettingsVisible="false" IsBackButtonVisible="Collapsed"
       @ItemInvoked="onItemInvoked">
       <template #AutoSuggestBox>
-        <WinAutoSuggestBox PlaceholderText="搜索文章…" QueryIcon="Find" v-model:Text="searchText"
+        <AutoSuggestBox PlaceholderText="搜索文章…" QueryIcon="Find" v-model:Text="searchText"
           :ItemsSource="searchSuggestions" TextMemberPath="title" @TextChanged="onSearchTextChanged"
           @SuggestionChosen="onSuggestionChosen" @QuerySubmitted="onQuerySubmitted" />
       </template>
@@ -30,15 +30,19 @@
           <ArticlePage v-else-if="currentPost" :key="currentPost.slug" :post="currentPost" />
         </Transition>
       </div>
-    </WinNavigationView>
+    </NavigationView>
   </div>
 </template>
 
 <script setup lang="ts">
 import { ref, computed, watch, provide, defineAsyncComponent } from 'vue'
-import WinToolTipService from 'winui/components/WinToolTipService.vue'
-import WinNavigationView from 'winui/components/WinNavigationView.vue'
-import WinAutoSuggestBox from 'winui/components/WinAutoSuggestBox.vue'
+import {
+  ToolTipService,
+  NavigationView,
+  AutoSuggestBox,
+  ContentDialog,
+  TextBlock,
+} from 'winuionweb'
 // 页面加载：ArticlePage/HomePage 静态引入（markstream 自定义组件注册需与渲染
 // 在同一模块实例，懒加载会破坏 setCustomComponents 的全局注册生效）。
 // SettingsPage 无 markstream 依赖，保持懒加载。
@@ -48,8 +52,6 @@ import CategoryPage from './pages/CategoryPage.vue'
 // ArticlePage 懒加载：只有它用 markstream（约 650KB），首页/总览/分类页不加载
 const ArticlePage = defineAsyncComponent(() => import('./pages/ArticlePage.vue'))
 const SettingsPage = defineAsyncComponent(() => import('./pages/SettingsPage.vue'))
-import WinContentDialog from 'winui/components/WinContentDialog.vue'
-import WinTextBlock from 'winui/components/WinTextBlock.vue'
 import {
   categories,
   posts,

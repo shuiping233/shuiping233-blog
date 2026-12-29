@@ -1,26 +1,23 @@
 <template>
-  <WinScrollViewer class="settings-scroll blog-page-scroll" VerticalScrollBarVisibility="Auto"
+  <ScrollViewer class="settings-scroll blog-page-scroll" VerticalScrollBarVisibility="Auto"
     VerticalScrollMode="Auto">
     <div class="settings-root blog-page-root">
       <h1 class="page-header">设置</h1>
 
       <div class="settings-controls">
-        <WinSettingsCard Header="主题" Description="选择应用颜色模式" HeaderIcon="&#xE790;">
-          <WinRadioButtons :SelectedIndex="0" MaxColumns="1">
-            <WinRadioButton Content="深色" />
-          </WinRadioButtons>
-        </WinSettingsCard>
+        <SettingsCard Header="主题" Description="选择应用颜色模式" HeaderIcon="&#xE790;">
+          <RadioButtons :SelectedIndex="0" MaxColumns="1">
+            <RadioButton Content="深色" />
+          </RadioButtons>
+        </SettingsCard>
       </div>
       <BlogFooter />
     </div>
-  </WinScrollViewer>
+  </ScrollViewer>
 </template>
 
 <script setup lang="ts">
-import WinScrollViewer from 'winui/components/WinScrollViewer.vue'
-import WinSettingsCard from 'winui/components/WinSettingsCard.vue'
-import WinRadioButtons from 'winui/components/WinRadioButtons.vue'
-import WinRadioButton from 'winui/components/WinRadioButton.vue'
+import { ScrollViewer, SettingsCard, RadioButtons, RadioButton } from 'winuionweb'
 import BlogFooter from '../components/BlogFooter.vue'
 </script>
 

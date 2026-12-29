@@ -4,7 +4,7 @@
 // 用嵌套 BlogMarkdown 渲染，保留完整 markdown 能力。
 
 import { computed } from 'vue'
-import WinExpander from 'winui/components/WinExpander.vue'
+import { Expander } from 'winuionweb'
 import BlogMarkdown from './BlogMarkdown.vue'
 
 interface VmrContainerNodeData {
@@ -38,7 +38,7 @@ const innerMarkdown = computed(() => {
 </script>
 
 <template>
-  <WinExpander
+  <Expander
     class="blog-details"
     :Header="title"
     :HeaderIcon="headerIcon"
@@ -46,7 +46,7 @@ const innerMarkdown = computed(() => {
     <div class="blog-details-content">
       <BlogMarkdown v-if="innerMarkdown" :content="innerMarkdown" />
     </div>
-  </WinExpander>
+  </Expander>
 </template>
 
 <style scoped>

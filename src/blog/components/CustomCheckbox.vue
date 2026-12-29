@@ -5,7 +5,7 @@
 // 参照 CustomAdmonition（vmr_container → WinInfoBar）的用法模式。
 
 import { computed } from 'vue'
-import WinCheckBox from 'winui/components/WinCheckBox.vue'
+import { CheckBox } from 'winuionweb'
 
 interface CheckboxNodeData {
   type: 'checkbox_input' | 'checkbox'
@@ -22,7 +22,7 @@ const checked = computed(() => props.node.checked === true)
 
 <template>
   <span class="blog-task-checkbox">
-    <WinCheckBox :IsChecked="checked" :IsEnabled="true" />
+    <CheckBox :IsChecked="checked" :IsEnabled="true" />
   </span>
 </template>
 

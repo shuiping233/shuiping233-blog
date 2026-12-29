@@ -1,10 +1,4 @@
-/* 博客全局样式：WinUIonWeb 图标字体 + 布局微调 */
-
-@font-face {
-  font-family: "WinUIOnWebIcons";
-  src: url("winui/assets/Fonts/SEGOEICONS.TTF") format("truetype");
-  font-display: swap; /* 文本先显示, 图标字体加载后替换(Lighthouse 建议) */
-}
+/* 博客全局样式：布局微调（图标字体由 winuionweb/style.css 提供） */
 
 body .icon,
 body .icon-btn,
@@ -41,7 +35,7 @@ body .icon-glyph,
 body .icon-preview-glyph,
 body .group-icon,
 body .tree-icon {
-  font-family: "WinUIOnWebIcons";
+  font-family: "WinUIOnWeb Fluent Icons";
 }
 
 html,

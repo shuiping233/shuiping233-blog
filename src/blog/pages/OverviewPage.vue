@@ -1,5 +1,5 @@
 <template>
-  <WinScrollViewer class="overview-scroll blog-page-scroll" VerticalScrollBarVisibility="Auto"
+  <ScrollViewer class="overview-scroll blog-page-scroll" VerticalScrollBarVisibility="Auto"
     VerticalScrollMode="Auto">
     <div class="overview-root blog-page-root">
       <h1 class="overview-title">文章总览</h1>
@@ -48,12 +48,12 @@
 
       <BlogFooter />
     </div>
-  </WinScrollViewer>
+  </ScrollViewer>
 </template>
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import WinScrollViewer from 'winui/components/WinScrollViewer.vue'
+import { ScrollViewer } from 'winuionweb'
 import BlogFooter from '../components/BlogFooter.vue'
 import { categories, posts } from '../data/posts'
 

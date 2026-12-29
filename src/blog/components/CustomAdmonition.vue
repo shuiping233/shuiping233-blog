@@ -6,7 +6,7 @@
 //               danger/error → Error, success → Success
 
 import { ref, computed } from 'vue'
-import WinInfoBar from 'winui/components/WinInfoBar.vue'
+import { InfoBar } from 'winuionweb'
 import BlogMarkdown from './BlogMarkdown.vue'
 
 interface VmrContainerNodeData {
@@ -51,14 +51,14 @@ const innerMarkdown = computed(() => {
 </script>
 
 <template>
-  <WinInfoBar
+  <InfoBar
     v-model:IsOpen="isOpen"
     :Severity="severity"
     :IsClosable="false">
     <div class="blog-admonition-content">
       <BlogMarkdown v-if="innerMarkdown" :content="innerMarkdown" />
     </div>
-  </WinInfoBar>
+  </InfoBar>
 </template>
 
 <style scoped>

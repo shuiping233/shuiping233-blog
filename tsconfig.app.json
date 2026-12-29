@@ -14,11 +14,7 @@
     "jsx": "preserve",
     "resolveJsonModule": true,
     "isolatedModules": true,
-    "verbatimModuleSyntax": false,
-    "baseUrl": ".",
-    "paths": {
-      "winui/*": ["winuionweb/WinUIonWeb/src/*"]
-    }
+    "verbatimModuleSyntax": false
   },
   "include": ["src/**/*.ts", "src/**/*.d.ts", "src/**/*.vue", "env.d.ts"]
 }

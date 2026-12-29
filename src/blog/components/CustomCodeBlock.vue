@@ -5,8 +5,7 @@
 // - 基础语法着色（轻量关键词高亮，不引入 shiki/monaco 重型依赖）
 
 import { computed } from 'vue'
-import WinButton from 'winui/components/WinButton.vue'
-import WinTextBlock from 'winui/components/WinTextBlock.vue'
+import { Button, TextBlock } from 'winuionweb'
 
 interface CodeBlockNodeData {
   type: 'code_block'
@@ -88,12 +87,12 @@ const highlighted = computed(() => lines.value.map(highlightLine))
   <div class="custom-code-block">
     <div class="code-header">
       <span class="code-lang">{{ language }}</span>
-      <WinButton
+      <Button
         class="copy-code-button"
         v-bind="{ 'tooltipservice.tooltip': '复制' }"
         @Click="copyActiveCode">
-        <WinTextBlock class="icon" Text="&#xE8C8;" />
-      </WinButton>
+        <TextBlock class="icon" Text="&#xE8C8;" />
+      </Button>
     </div>
     <div class="code-body">
       <div class="code-gutter" aria-hidden="true">

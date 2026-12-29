@@ -3,7 +3,7 @@
 // 用 WinUIonWeb 的 WinMediaPlayerElement 渲染（WinUI 风格传输控件）。
 
 import { computed } from 'vue'
-import WinMediaPlayerElement from 'winui/components/WinMediaPlayerElement.vue'
+import { MediaPlayerElement } from 'winuionweb'
 
 interface HtmlInlineNodeData {
   type: 'html_inline'
@@ -29,7 +29,7 @@ const isVideo = computed(() => (props.node.tag ?? '').toLowerCase() === 'video')
 </script>
 
 <template>
-  <WinMediaPlayerElement
+  <MediaPlayerElement
     v-if="isVideo && parsed.src"
     :Source="parsed.src"
     MaxWidth="100%"

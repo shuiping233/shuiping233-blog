@@ -1,5 +1,5 @@
 <template>
-  <WinScrollViewer class="article-scroll blog-page-scroll" VerticalScrollBarVisibility="Auto" VerticalScrollMode="Auto">
+  <ScrollViewer class="article-scroll blog-page-scroll" VerticalScrollBarVisibility="Auto" VerticalScrollMode="Auto">
     <article class="article-root blog-page-root">
       <div class="article-meta">
         <span class="article-category">{{ categoryName }}</span>
@@ -8,18 +8,17 @@
         <span v-if="post.words" class="article-meta-item">📝 {{ post.words }} 字</span>
       </div>
       <h1 class="page-header">{{ post.title }}</h1>
-      <WinRichTextBlock class="article-rich" IsTextSelectionEnabled>
+      <RichTextBlock class="article-rich" IsTextSelectionEnabled>
         <BlogMarkdown :content="content" />
-      </WinRichTextBlock>
+      </RichTextBlock>
       <BlogFooter />
     </article>
-  </WinScrollViewer>
+  </ScrollViewer>
 </template>
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import WinScrollViewer from 'winui/components/WinScrollViewer.vue'
-import WinRichTextBlock from 'winui/components/WinRichTextBlock.vue'
+import { ScrollViewer, RichTextBlock } from 'winuionweb'
 import BlogMarkdown from '../components/BlogMarkdown.vue'
 import type { BlogPost } from '../data/posts'
 import { categories, getPostContent } from '../data/posts'

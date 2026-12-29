@@ -13,11 +13,11 @@
     <NavigationView :SelectedItem="selectedItem" PaneDisplayMode="Auto" :MenuItems="menuItems"
       :FooterMenuItems="footerMenuItems" :IsSettingsVisible="false" IsBackButtonVisible="Collapsed"
       @ItemInvoked="onItemInvoked">
-      <template #AutoSuggestBox>
+      <NavigationView.AutoSuggestBox>
         <AutoSuggestBox PlaceholderText="搜索文章…" QueryIcon="Find" v-model:Text="searchText"
           :ItemsSource="searchSuggestions" TextMemberPath="title" @TextChanged="onSearchTextChanged"
           @SuggestionChosen="onSuggestionChosen" @QuerySubmitted="onQuerySubmitted" />
-      </template>
+      </NavigationView.AutoSuggestBox>
 
       <div class="blog-page">
         <Transition name="blog-fade" mode="out-in">
@@ -155,7 +155,11 @@ const notFoundPath = ref<string>('')
 const notFoundDialogOpen = ref(false)
 
 if (!isKnownPath(window.location.pathname)) {
-  notFoundPath.value = window.location.pathname
+  try {
+    notFoundPath.value = decodeURIComponent(window.location.pathname)
+  } catch {
+    notFoundPath.value = window.location.pathname
+  }
   notFoundDialogOpen.value = true
 }
 
@@ -196,7 +200,10 @@ const navigate = (tag: string) => {
   history.pushState(null, '', tagToRoute(target))
 }
 
-const onItemInvoked = (args: { InvokedItemContainer?: NavItem; IsSettingsInvoked?: boolean }) => {
+const onItemInvoked = (
+  _sender: unknown,
+  args: { InvokedItemContainer?: NavItem; IsSettingsInvoked?: boolean },
+) => {
   if (args?.IsSettingsInvoked) {
     navigate('settings')
     return
@@ -224,30 +231,39 @@ const onNavigateCategory = (id: string) => navigate(`cat:${id}`)
 const searchText = ref('')
 const searchSuggestions = ref(allPostTitles())
 
-const onSearchTextChanged = ({ Reason }: { Reason: string }) => {
-  if (Reason !== 'UserInput') return
+const onSearchTextChanged = (_sender: unknown, args: { Reason: string }) => {
+  if (args.Reason !== 'UserInput') return
   const q = searchText.value.trim().toLowerCase()
   searchSuggestions.value = q
     ? allPostTitles().filter((p) => p.title.toLowerCase().includes(q))
     : allPostTitles()
 }
 
-const onSuggestionChosen = ({ SelectedItem }: { SelectedItem?: { slug: string } }) => {
-  if (SelectedItem?.slug) navigate(SelectedItem.slug)
+const getSuggestionSlug = (item: unknown): string | undefined => {
+  if (item && typeof item === 'object' && 'slug' in item && typeof item.slug === 'string') {
+    return item.slug
+  }
+  return undefined
 }
 
-const onQuerySubmitted = ({
-  QueryText,
-  ChosenSuggestion,
-}: {
-  QueryText: string
-  ChosenSuggestion?: { slug: string }
-}) => {
-  if (ChosenSuggestion?.slug) {
-    navigate(ChosenSuggestion.slug)
+const onSuggestionChosen = (_sender: unknown, args: { SelectedItem?: unknown }) => {
+  const slug = getSuggestionSlug(args.SelectedItem)
+  if (slug) navigate(slug)
+}
+
+const onQuerySubmitted = (
+  _sender: unknown,
+  args: {
+    QueryText: string
+    ChosenSuggestion?: unknown
+  },
+) => {
+  const chosenSlug = getSuggestionSlug(args.ChosenSuggestion)
+  if (chosenSlug) {
+    navigate(chosenSlug)
     return
   }
-  const q = QueryText.trim().toLowerCase()
+  const q = args.QueryText.trim().toLowerCase()
   const hit = q ? posts.find((p) => p.title.toLowerCase().includes(q)) : null
   if (hit) navigate(hit.slug)
 }

@@ -48,6 +48,6 @@ export const projects: Project[] = [
     name: 'revengenowstudio/devops',
     description: '复仇时刻 DevOps 工具链',
     url: 'https://github.com/revengenowstudio/devops',
-    icon: '\uE950',
+    icon: '\uE713',
   },
 ]

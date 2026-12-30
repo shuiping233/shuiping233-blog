@@ -4,8 +4,8 @@
 // - 右上角 WinUI 风格复制按钮（照抄 gallery WinControlExample）
 // - 基础语法着色（轻量关键词高亮，不引入 shiki/monaco 重型依赖）
 
-import { computed } from 'vue'
-import { Button, TextBlock } from 'winuionweb'
+import { computed, onBeforeUnmount, ref } from 'vue'
+import { Button, CopyFeedbackIcon } from 'winuionweb'
 
 interface CodeBlockNodeData {
   type: 'code_block'
@@ -23,6 +23,14 @@ const props = defineProps<{
 const language = computed(() => props.node.language || 'text')
 const lines = computed(() => props.node.code.replace(/\n$/, '').split('\n'))
 
+const copied = ref(false)
+const copySequence = ref(0)
+let copiedTimer: number | undefined
+
+onBeforeUnmount(() => {
+  if (copiedTimer !== undefined) window.clearTimeout(copiedTimer)
+})
+
 // 复制到剪贴板（参考 gallery WinControlExample 的 copyActiveCode）
 const copyActiveCode = async () => {
   try {
@@ -36,6 +44,13 @@ const copyActiveCode = async () => {
     document.execCommand('copy')
     document.body.removeChild(ta)
   }
+  copySequence.value += 1
+  copied.value = true
+  if (copiedTimer !== undefined) window.clearTimeout(copiedTimer)
+  copiedTimer = window.setTimeout(() => {
+    copied.value = false
+    copiedTimer = undefined
+  }, 1500)
 }
 
 // ---- 轻量语法着色：单次扫描 tokenizer ----
@@ -89,9 +104,10 @@ const highlighted = computed(() => lines.value.map(highlightLine))
       <span class="code-lang">{{ language }}</span>
       <Button
         class="copy-code-button"
-        v-bind="{ 'tooltipservice.tooltip': '复制' }"
+        :aria-label="copied ? '已复制' : '复制'"
+        v-bind="{ 'tooltipservice.tooltip': copied ? '已复制' : '复制' }"
         @Click="copyActiveCode">
-        <TextBlock class="icon" Text="&#xE8C8;" />
+        <CopyFeedbackIcon :sequence="copySequence" :size="14" />
       </Button>
     </div>
     <div class="code-body">
@@ -155,10 +171,6 @@ const highlighted = computed(() => lines.value.map(highlightLine))
     min-width: 0;
     padding: 4px 6px;
     height: auto;
-  }
-
-  .copy-code-button .icon {
-    font-size: 14px;
   }
 
   .code-body {

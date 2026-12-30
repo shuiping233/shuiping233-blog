@@ -28,6 +28,13 @@ const beianUrl = `${import.meta.env.BASE_URL}public/beian.png`
         粤公网安备44060402003189号
       </a>
     </div>
+    <p class="footer-powered">
+      Powered by
+      <a
+        href="https://github.com/Furry-Xiyi/WinUIonWeb"
+        target="_blank"
+        rel="noopener noreferrer">WinUIonWeb</a>
+    </p>
   </footer>
 </template>
 
@@ -78,5 +85,19 @@ const beianUrl = `${import.meta.env.BASE_URL}public/beian.png`
   .beian-icon {
     height: 16px;
     margin-right: 5px;
+  }
+
+  .footer-powered {
+    margin: 8px 0 0;
+    font-size: 13px;
+  }
+
+  .footer-powered a {
+    color: var(--accent-base, #0067c0);
+    text-decoration: none;
+  }
+
+  .footer-powered a:hover {
+    text-decoration: underline;
   }
 </style>

@@ -2,7 +2,7 @@
   <ToolTipService />
   <!-- 404 提示：访问不存在的路径时（服务器 SPA 兜底），弹框告知并引导回首页 -->
   <ContentDialog
-    v-model:IsOpen="notFoundDialogOpen"
+    ref="notFoundDialogRef"
     Title="页面不存在"
     PrimaryButtonText="确定"
     DefaultButton="Primary"
@@ -35,7 +35,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, watch, provide, defineAsyncComponent } from 'vue'
+import { ref, computed, onMounted, watch, provide, defineAsyncComponent } from 'vue'
 import {
   ToolTipService,
   NavigationView,
@@ -152,21 +152,25 @@ const currentPage = ref<string>(routeToTag(window.location.pathname))
 
 // ---- 404 检测：路径不是已知路由时（服务器 SPA 兜底），弹框提示 ----
 const notFoundPath = ref<string>('')
-const notFoundDialogOpen = ref(false)
+const notFoundDialogRef = ref<InstanceType<typeof ContentDialog> | null>(null)
 
-if (!isKnownPath(window.location.pathname)) {
-  try {
-    notFoundPath.value = decodeURIComponent(window.location.pathname)
-  } catch {
-    notFoundPath.value = window.location.pathname
+onMounted(() => {
+  if (!isKnownPath(window.location.pathname)) {
+    try {
+      notFoundPath.value = decodeURIComponent(window.location.pathname)
+    } catch {
+      notFoundPath.value = window.location.pathname
+    }
+    void notFoundDialogRef.value?.ShowAsync()
   }
-  notFoundDialogOpen.value = true
-}
+})
 
-// 点击「确定」回到首页
+// 点击「确定」回到首页（ContentDialog 点击 Primary 后会自动关闭）
 const onNotFoundConfirm = () => {
-  notFoundDialogOpen.value = false
-  navigate('/')
+  currentPage.value = 'home'
+  if (window.location.pathname !== '/') {
+    history.replaceState(null, '', '/')
+  }
 }
 
 // 浏览器前进/后退：URL 变化时同步页面
